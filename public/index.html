@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>崂山千问录 · 千问娘</title>
+<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="mirror.css">
+</head>
+<body>
+<main id="scene" data-phase="idle">
+ <div id="film"></div><div class="shade"></div><div id="dust"></div>
+ <header><h1>崂山千问录</h1><span class="seal">山海</span>
+ <button class="round" aria-label="静音" id="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="loud" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path id="quiet" d="m16 9 6 6m0-6-6 6"/></svg></button>
+ <button class="round" aria-label="全屏" id="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></header>
+ <div id="rays"><i></i><i></i><i></i></div>
+ <div id="prop" hidden><div id="tube"></div></div>
+ <div id="slip" hidden></div>
+ <article id="result" hidden>
+   <div class="border"></div><div id="wood"><span id="serial"></span><b id="lot"></b></div>
+   <div class="paper"><div id="subject"></div><h2 id="poem"></h2>
+   <div class="divider">✦</div><p id="reading"></p><div class="notes"><em>宜</em><span id="good"></span><em>忌</em><span id="bad"></span></div></div>
+ </article>
+ <section id="mirror" hidden>
+  <div class="glass">
+   <video id="camera" muted autoplay playsinline></video>
+   <canvas id="still" hidden></canvas>
+   <div class="guide"></div>
+   <div class="sweep"></div>
+   <button id="switchCamera" aria-label="切换镜头" hidden>换镜头</button>
+  </div>
+  <div id="positionHint" role="status"></div>
+ </section>
+ <article id="message" hidden aria-live="polite">
+  <div id="messageTitle"></div>
+  <div id="observation"></div>
+  <p id="advice"></p>
+ </article>
+ <div id="options"></div>
+ <div id="waves"></div>
+ <footer>
+   <div class="speaker"><i></i>千问娘<i></i></div>
+   <div id="caption" aria-live="polite">客官，要不要来卜一卦？</div>
+   <button id="mic" aria-label="开启语音">
+   <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6"/></svg>
+   <span id="label">开启语音</span><span id="meter"><i></i><i></i><i></i><i></i><i></i></span></button>
+   <div id="hint">试着说「请帮我算一卦」</div>
+ </footer>
+ <button id="settings" aria-label="展台设置" title="展台设置 · H"><svg viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h9m4 0h3"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button>
+ <dialog id="panel"><button id="close" aria-label="关闭">×</button><h3>展台设置</h3>
+ <p id="status"></p><p id="heard"></p>
+ <button id="off">关闭麦克风</button> <button id="reset">回到待机</button>
+ <form id="test"><input id="phrase" placeholder="输入一句话试演" maxlength="140" autocomplete="off"><button>发送</button></form>
+ <p>按 H 开关设置，按 F 切换全屏。可用空格键按顺序试演，数字键 1 至 3 选择。</p>
+ <small>音乐 Ishikari Lore · Kevin MacLeod<br>incompetech.com · CC BY 4.0<br>民俗解读仅供娱乐。拍照后单张画面交给 DeepSeek 解读。</small></dialog>
+</main>
+<audio id="music" loop preload="none" src="assets/ishikari-lore.mp3"></audio>
+<audio id="voice" preload="auto"></audio>
+<script src="script.js"></script><script src="art.js"></script><script src="speech.js"></script><script src="mirror.js"></script><script src="wrist.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,83 @@
+/* Keep the camera and its controls below the performer's face. */
+#mirror {
+ position:absolute;
+ top:32.7%;
+ left:0;
+ width:100%;
+ height:30%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:1.1cqh;
+ animation:enter .42s both;
+}
+.glass {
+ position:relative;
+ height:min(25.5cqh,54cqw);
+ aspect-ratio:1;
+ border:1.05cqw solid #b99151;
+ border-radius:50%;
+ background:#0b3036;
+ box-shadow:0 0 0 .45cqw #fff0bd,0 0 0 1.2cqw #284c4a,0 0 0 1.4cqw #dbb877,0 1.8cqw 7cqw #06162396;
+}
+.glass::before,.glass::after {
+ content:"";position:absolute;inset:-3.6%;border-radius:50%;
+ border:1px dashed #ffda96;pointer-events:none;
+}
+.glass::after {
+ inset:0;border:0;box-shadow:inset 0 0 3cqw #03181caa;
+}
+#camera,#still,.guide,.sweep{
+ position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;
+ transform:scaleX(-1);
+}
+.guide {
+ inset:7% 22%;width:56%;height:86%;
+ border:1.5px dashed #fff6d6a8;
+}
+[data-mirror=palm] .guide {inset:5%;width:90%;height:90%}
+#mirror.aligned .guide {opacity:0}
+#mirror.aligned .glass {
+ border-color:#abead2;box-shadow:0 0 0 .45cqw #fff0bd,0 0 0 1.1cqw #155854,0 0 5cqw #79ffce;
+}
+#switchCamera,#positionHint{
+ z-index:1;white-space:nowrap;font:3.45cqw/1.4 "Microsoft YaHei",sans-serif;
+ border-radius:5cqw;background:#082a35eb;color:#fff0cf;padding:.25em .95em;
+}
+#switchCamera{
+ position:absolute;bottom:0;left:94%;font-size:3cqw;
+ padding:.52em .9em;border:1px solid #f7db92;
+}
+.sweep{display:none;overflow:hidden}
+[data-phase=mirrorReading] .sweep{display:block;background:#072e3440}
+[data-phase=mirrorReading] .sweep::before{
+ content:"";position:absolute;left:0;width:100%;height:23%;
+ background:linear-gradient(transparent,#98e5cd75);
+ border-bottom:2px solid #fef1b9;
+ animation:scan 2.2s infinite ease-in-out alternate;
+}
+@keyframes scan {from{top:-20%}to{top:77%}}
+#message{
+ position:absolute;top:30%;left:8%;width:84%;height:36%;
+ display:grid;align-content:center;justify-items:center;
+ padding:1.8cqh 6cqw;border-radius:1.2cqw;
+ color:#193a3d;
+ background:radial-gradient(ellipse at 40% 30%,#fffbe6,#f3dfb5);
+ border:1px solid #b38544;
+ box-shadow:inset 0 0 0 1.2cqw #fff4d2,inset 0 0 0 1.45cqw #b99256,0 2cqw 7cqw #06182970;
+ animation:enter .48s both;
+}
+#messageTitle{display:flex;align-items:center;gap:3cqw;font:5.9cqw ma;letter-spacing:.12em}
+#messageTitle::before,#messageTitle::after{content:"";height:1px;width:12cqw;background:#b89457}
+#observation{margin:.9cqh 0;color:#8a472d;font:4.1cqw/1.28 ma;text-align:center;text-wrap:balance}
+#advice{margin:0;max-height:24cqh;overflow:auto;font:3.9cqw/1.54 SimSun,serif;text-align:justify;overflow-wrap:anywhere}
+[data-mirror] #options button{font-size:4.2cqw}
+[data-mirror] #options button:first-child{background:linear-gradient(#287265,#104144)}
+[data-mirror] #hint{font-size:min(3.3cqw,2cqh)}
+[data-mirror] #caption{font-size:min(4.95cqw,2.8cqh)}
+@media (min-aspect-ratio:3/5){
+ #message{top:30%;height:36%}
+ #advice{font-size:3.5cqw}
+}
+@media (prefers-reduced-motion:reduce){.sweep::before{animation:none!important}}
