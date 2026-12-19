@@ -181,4 +181,4 @@ cd "C:\Users\Didi1\Documents\Codex\2026-12-19\thread-01a28c2c-2958-7bf1-9c8d-776
 .\Start.cmd
 ```
 
-GitHub 仓库链接：【待填】
+GitHub 仓库链接：https://github.com/yyh1223-bit/laoshan-qianwen

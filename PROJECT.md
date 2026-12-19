@@ -46,7 +46,7 @@
 - **演示方式**：现场演示（展台主机 + 机械臂 + 摄像头），工作人员首次授权麦克风
 - **邮箱**：【待填】
 - **拟选主题**：【待填】；建议标签：语音交互 / 机械臂 / AIGC / 文旅
-- **代码仓库**：GitHub（链接【待填】）
+- **代码仓库**：https://github.com/yyh1223-bit/laoshan-qianwen
 
 ---
 
@@ -338,14 +338,18 @@ cd "C:\Users\Didi1\Documents\Codex\2026-12-19\thread-01a28c2c-2958-7bf1-9c8d-776
 - `measure_voice.py`：测量动态语音时长与字/秒。
 - `tempo_test.py`：固定文本下 1.15 / 1.30 / 1.45 三档语速对比。
 
-### GitHub 推送
+### GitHub 仓库
 
-仓库已初始化：`outputs/Laoshan`（本地 `git init` + 首次提交，`.env`、`__pycache__`、`.venv` 已忽略）。
+公开仓库：https://github.com/yyh1223-bit/laoshan-qianwen （main 分支）
+
+- 已通过 GitHub Git Data API 上传（本机到 github.com:443 的连接不稳定，改用 api.github.com）。
+- 远端包含全部 103 个文件（`PROJECT.md`、`PROJECT-INTRO.md`、程序与素材）。`.env`、`__pycache__`、`.venv` 未入库；模型权重（`Q4.gguf`、`speech.exe`）与配音批次目录不在仓库内。
+- 本地 `outputs/Laoshan` 有自己的提交历史（7 次提交），远端为快照提交。后续本机网络可用时，先对齐再推送：
 
 ```powershell
 cd "C:\Users\Didi1\Documents\Codex\2026-12-19\thread-01a28c2c-2958-7bf1-9c8d-776153713164-2\outputs\Laoshan"
-git remote add origin https://github.com/<你的用户名>/laoshan-qianwen.git
-git push -u origin main
+git fetch origin
+git pull --allow-unrelated-histories origin main   # 或 git push --force-with-lease origin main 用本地历史覆盖
 ```
 
 公开仓库前确认 `.env` 未入库，模型权重（`Q4.gguf`、`speech.exe`）与配音批次目录不随仓库分发。
@@ -374,7 +378,7 @@ git push -u origin main
 | Markdown 详细说明 | 不限 | 本文档 |
 | 团队信息 | 公开姓名、邮箱、分工 | 袁永宏 · 王思宇 · 王智 · 单世杰（分工见第一节）；邮箱【待填】 |
 | 拟选主题 / 赛道 / 标签 / 技术栈 | 按活动配置 | 赛道：硬件类；主题【待填】；标签：语音交互 / 机械臂 / AIGC / 文旅；技术栈见第五节 |
-| Demo / 代码仓库 / 视频链接 | 可访问链接 | 现场演示；GitHub 仓库【待填】；视频【待填】 |
+| Demo / 代码仓库 / 视频链接 | 可访问链接 | 现场演示；GitHub 仓库 https://github.com/yyh1223-bit/laoshan-qianwen ；视频【待填】 |
 | 图片素材 | 16:9，主体居中 4:3；JPG/PNG/WebP/GIF/AVIF；单张 ≤5 MiB；≤30 个 | 已有预览截图（`outputs/` 下）；未裁切 |
 | PDF 附件 | ≤10 份，单份 ≤10 MiB，总计 ≤128 MiB | 【待填】 |
 
